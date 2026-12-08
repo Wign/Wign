@@ -98,6 +98,10 @@ Tests run against the `testing` DB connection (`APP_ENV=testing` in `phpunit.xml
 
 **External integrations:**
 - **Video hosting: CameraTag.** New-sign form fields are prefixed `wign01_*` (`wign01_uuid`, `wign01_vga_mp4`, etc.); the CameraTag key is `config('wign.cameratag.id')` from the `CT_KEY` env var.
+  **Video backup:** CameraTag copies each processed video over SFTP to a separate backup
+  server (not the Forge droplet). All older videos, and a database dump, were copied there
+  on 2026-12-08. Server, account and history are in the maintainer's private notes; this
+  repo is public, so keep hostnames, IPs and usernames out of it.
 - **Slack:** a webhook notification fires on each new sign (`SignController::sendSlack`, `config('social.slack.webHook')`).
 - Localized strings use `__('flash.…')` keys resolved from `resources/lang/da.json`.
 
